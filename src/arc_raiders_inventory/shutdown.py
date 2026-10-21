@@ -10,5 +10,9 @@ async def shutdown_hook() -> c.AsyncGenerator[None]:
     try:
         yield
     finally:
-        client = inject.instance(httpx2.AsyncClient)
-        await client.__aexit__()
+        try:
+            client = inject.instance(httpx2.AsyncClient)
+        except inject.InjectorException:
+            pass
+        else:
+            await client.__aexit__()
