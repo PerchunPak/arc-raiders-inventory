@@ -7,10 +7,12 @@ from loguru import logger
 
 from arc_raiders_inventory.arc_tracker.models.hideout import HideoutModule
 from arc_raiders_inventory.arc_tracker.models.items import AnyArcItem
+from arc_raiders_inventory.arc_tracker.models.projects import Project
 from arc_raiders_inventory.arc_tracker.models.quests import Quest
 from arc_raiders_inventory.arc_tracker.models.root import (
     HideoutCatalog,
     ItemCatalog,
+    ProjectCatalog,
     QuestCatalog,
     Stash,
 )
@@ -85,6 +87,18 @@ class ArcTrackerAPI:
 
         logger.info(f"Loaded {len(catalog.hideout_modules)} hideout modules")
         return catalog.hideout_modules
+
+    async def get_projects(self) -> dict[str, Project]:
+        logger.info("Fetching all projects...")
+
+        response = await self.client.get(
+            f"{BASE_URL}/projects", headers=self.headers
+        )
+        _ = response.raise_for_status()
+        catalog = ProjectCatalog.model_validate(response.json())
+
+        logger.info(f"Loaded {len(catalog.projects)} projects")
+        return catalog.projects
 
     async def get_stash(self, all_items: dict[str, AnyArcItem]) -> Stash:
         logger.info("Fetching stash...")
