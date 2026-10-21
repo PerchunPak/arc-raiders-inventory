@@ -22,6 +22,7 @@ from arc_raiders_inventory.arc_tracker.models.root import (
     ProjectCatalog,
     QuestCatalog,
     Stash,
+    UserHideout,
     UserQuests,
 )
 from arc_raiders_inventory.arc_tracker.models.stash import (
@@ -165,6 +166,18 @@ class ArcTrackerAPI:
         result = UserQuests.model_validate(response.json()["data"])
 
         logger.info(f"Loaded {len(result.quests)} user quests")
+        return result
+
+    async def get_user_hideout(self) -> UserHideout:
+        logger.info("Fetching user's hideout...")
+
+        response = await self.client.get(
+            f"{BASE_URL}/v2/user/hideout", headers=self.headers
+        )
+        _ = response.raise_for_status()
+        result = UserHideout.model_validate(response.json()["data"])
+
+        logger.info(f"Loaded {len(result.modules)} user hideout modules")
         return result
 
     async def get_stash(self, all_items: dict[str, AnyArcItem]) -> Stash:

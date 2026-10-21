@@ -19,7 +19,7 @@ Start by installing dependencies `uv sync`, activate your virtual environment
   - [x] Fetch all projects
   - [x] Fetch loadout
   - [x] Fetch user's quests
-  - [ ] Fetch user's hideout
+  - [x] Fetch user's hideout
   - [ ] Fetch user's projects
   - [ ] Fetch user's blueprints
 - [ ] Set up Google Sheets API

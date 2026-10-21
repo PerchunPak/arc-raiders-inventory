@@ -12,6 +12,10 @@ from arc_raiders_inventory.arc_tracker.models.stash import (
     StashItem,
     StashSlots,
 )
+from arc_raiders_inventory.arc_tracker.models.user_hideout import (
+    UserHideoutModule,
+    UserHideoutSummary,
+)
 from arc_raiders_inventory.arc_tracker.models.user_quests import (
     UserQuest,
     UserQuestSummary,
@@ -59,6 +63,11 @@ class Loadout(ArcTrackerModel, frozen=True):
 class UserQuests(ArcTrackerModel, frozen=True):
     quests: list[UserQuest]
     summary: UserQuestSummary
+
+
+class UserHideout(ArcTrackerModel, frozen=True):
+    modules: list[UserHideoutModule]
+    summary: UserHideoutSummary
 
 
 class Stash(ArcTrackerModel, frozen=True):
