@@ -68,10 +68,10 @@ class MechanicsAugmentContentsAuxiliary(ArcTrackerModel, frozen=True):
 
 class MechanicsWeaponBaseRangeByDispersion(ArcTrackerModel, frozen=True):
     from_default: list[str]
-    high_dispersion: int
-    high_range_m: int
+    high_dispersion: float
+    high_range_m: float
     low_dispersion: float
-    low_range_m: int
+    low_range_m: float
 
 
 class MechanicsWeaponFiringDamageRamp(ArcTrackerModel, frozen=True):
@@ -81,7 +81,7 @@ class MechanicsWeaponFiringDamageRamp(ArcTrackerModel, frozen=True):
 
 
 class MechanicsWeaponFiringPenetration(ArcTrackerModel, frozen=True):
-    depth_m: int
+    depth_m: float
     max_hits: int
     per_hit_multiplier: float
 
@@ -93,7 +93,7 @@ class MechanicsAugmentContentsSafePocket(ArcTrackerModel, frozen=True):
 
 
 class MechanicsModModifiers(ArcTrackerModel, frozen=True):
-    amount: int
+    amount: float
     benefit: str
     direction: str
     stat: str
@@ -101,7 +101,7 @@ class MechanicsModModifiers(ArcTrackerModel, frozen=True):
 
 
 class MechanicsModOps(ArcTrackerModel, frozen=True):
-    add: int | None = None
+    add: float | None = None
     add_multiply: float | None = None
     stat: str
 
@@ -141,19 +141,19 @@ class MechanicsWeaponDispersion(ArcTrackerModel, frozen=True):
 
 class MechanicsWeaponBase(ArcTrackerModel, frozen=True):
     ads_time_sec: float | None = None
-    bullet_radius: int | None = None
+    bullet_radius: float | None = None
     burn_rate: float | None = None
     burst_size: int | None = None
     clip_size: int
     clip_size_from: str | None = None
     cooldown_sec: float | None = None
-    fire_power: int
-    fire_rate: int
+    fire_power: float
+    fire_rate: float
     hits_for_full_damage: int | None = None
     looping: MechanicsWeaponBaseLooping | None = None
     multi_shot: list[MechanicsWeaponBaseMultiShot] | None = None
     multi_shot_pattern: MechanicsWeaponBaseMultiShotPattern
-    non_arc_impact_damage: int | None = None
+    non_arc_impact_damage: float | None = None
     physical_damage: float
     projectiles_per_shot: int | None = None
     range_by_dispersion: MechanicsWeaponBaseRangeByDispersion | None = None
@@ -178,7 +178,7 @@ class MechanicsWeaponFiring(ArcTrackerModel, frozen=True):
     charge_sec: float | None = None
     damage_ramp: MechanicsWeaponFiringDamageRamp | None = None
     first_charge_sec: float | None = None
-    first_shot_delay_sec: int | None = None
+    first_shot_delay_sec: float | None = None
     from_default: list[str] | None = None
     hip_extra_sec: float | None = None
     kind: str
@@ -194,7 +194,7 @@ class MechanicsWeaponOnHit(ArcTrackerModel, frozen=True):
     damage_per_tick: float
     damage_type: str
     duration_refresh: str
-    duration_sec: int
+    duration_sec: float
     effect: str
     ignores_hit_multipliers: bool
     period_reset: str
@@ -223,12 +223,12 @@ class MechanicsAugmentPerks(ArcTrackerModel, frozen=True):
     description: dict[str, str]
     id: str
     name: dict[str, str]
-    values: list[int]
+    values: list[float]
 
 
 class MechanicsAugmentIntegrated(ArcTrackerModel, frozen=True):
     asset: str
-    cooldown_sec: int
+    cooldown_sec: float
     description: dict[str, str]
     initial_amount: int
     max_amount: int
@@ -236,9 +236,9 @@ class MechanicsAugmentIntegrated(ArcTrackerModel, frozen=True):
 
 
 class MechanicsGadget(ArcTrackerModel, frozen=True):
-    activation_cost: int | None = None
-    continuous_cost: int | None = None
-    noise_range_m: int | None = None
+    activation_cost: float | None = None
+    continuous_cost: float | None = None
+    noise_range_m: float | None = None
 
 
 class MechanicsClassification(ArcTrackerModel, frozen=True):
@@ -251,38 +251,38 @@ class MechanicsClassification(ArcTrackerModel, frozen=True):
 
 
 class MechanicsUse(ArcTrackerModel, frozen=True):
-    downed_stabilize_sec: int | None = None
-    effect_seconds: int | None = None
-    healing: int | None = None
-    healing_over_seconds: int | None = None
-    shield_recharge: int | None = None
-    shield_recharge_per_second: int | None = None
+    downed_stabilize_sec: float | None = None
+    effect_seconds: float | None = None
+    healing: float | None = None
+    healing_over_seconds: float | None = None
+    shield_recharge: float | None = None
+    shield_recharge_per_second: float | None = None
     stabilizes_downed: bool | None = None
     use_time_sec: float
 
 
 class MechanicsCard(ArcTrackerModel, frozen=True):
-    arc_stun_sec: int | None = None
-    damage: int | None = None
-    damage_over_time: int | None = None
+    arc_stun_sec: float | None = None
+    damage: float | None = None
+    damage_over_time: float | None = None
     duration_sec: float | None = None
-    heal_capacity: int | None = None
-    healing: int | None = None
+    heal_capacity: float | None = None
+    healing: float | None = None
     healing_over_time: float | None = None
-    health: int | None = None
-    homing_range_m: int | None = None
-    illumination_radius_m: int | None = None
+    health: float | None = None
+    homing_range_m: float | None = None
+    illumination_radius_m: float | None = None
     radius_m: float | None = None
     raider_stun_sec: float | None = None
-    range_m: int | None = None
-    safe_fall_height_m: int | None = None
-    shield_recharge: int | None = None
-    shield_recharge_over_time: int | None = None
-    stamina: int | None = None
-    stamina_drain: int | None = None
-    stamina_regen: int | None = None
-    timer_sec: int | None = None
-    trigger_radius_m: int | None = None
+    range_m: float | None = None
+    safe_fall_height_m: float | None = None
+    shield_recharge: float | None = None
+    shield_recharge_over_time: float | None = None
+    stamina: float | None = None
+    stamina_drain: float | None = None
+    stamina_regen: float | None = None
+    timer_sec: float | None = None
+    trigger_radius_m: float | None = None
     use_time_sec: float | None = None
 
 
@@ -313,7 +313,7 @@ class MechanicsWeapon(ArcTrackerModel, frozen=True):
     perks: list[MechanicsWeaponPerks] | None = None
     projectile_gravity_scale: float
     projectile_gravity_scale_from: str | None = None
-    projectile_initial_speed_ms: int
+    projectile_initial_speed_ms: float
     projectile_radius_m: float
     quality_tier: int | None = None
     recoil: MechanicsWeaponRecoil
@@ -323,22 +323,22 @@ class MechanicsWeapon(ArcTrackerModel, frozen=True):
 
 
 class MechanicsDeployable(ArcTrackerModel, frozen=True):
-    arming_time_sec: int | None = None
-    charge_timer_sec: int | None = None
-    deploy_range_m: int | None = None
+    arming_time_sec: float | None = None
+    charge_timer_sec: float | None = None
+    deploy_range_m: float | None = None
     deployment_time_sec: float | None = None
-    detection_range_m: int | None = None
+    detection_range_m: float | None = None
     effect_interval_sec: float | None = None
-    max_health: int | None = None
+    max_health: float | None = None
 
 
 class MechanicsThrowable(ArcTrackerModel, frozen=True):
     charge_timer_sec: float | None = None
-    detonation_delay_sec: int | None = None
+    detonation_delay_sec: float | None = None
     effect_duration_sec: float | None = None
-    ignition_delay_sec: int | None = None
-    max_health: int | None = None
-    tag_range_m: int | None = None
+    ignition_delay_sec: float | None = None
+    max_health: float | None = None
+    tag_range_m: float | None = None
     vision_block_radius_m: float | None = None
 
 
@@ -346,7 +346,7 @@ class MechanicsAugment(ArcTrackerModel, frozen=True):
     contents: MechanicsAugmentContents | None = None
     integrated: list[MechanicsAugmentIntegrated] | None = None
     largest_shield: str
-    max_weight_kg: int | None = None
+    max_weight_kg: float | None = None
     perks: list[MechanicsAugmentPerks] | None = None
     slots: MechanicsAugmentSlots
 
@@ -358,10 +358,10 @@ class MechanicsPickup(ArcTrackerModel, frozen=True):
 
 
 class MechanicsShield(ArcTrackerModel, frozen=True):
-    charge: int
-    charge_per_plate: int
+    charge: float
+    charge_per_plate: float
     damage_reduction_percent: float
-    movement_speed_percent: int | None = None
+    movement_speed_percent: float | None = None
     plates: int
 
 

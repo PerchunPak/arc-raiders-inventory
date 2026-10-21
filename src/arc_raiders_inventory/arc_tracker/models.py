@@ -11,16 +11,6 @@ from arc_raiders_inventory.arc_tracker.mechanics import Mechanics  # ruff: ignor
 RarityType: t.TypeAlias = t.Literal[
     "Common", "Uncommon", "Rare", "Epic", "Legendary"
 ]
-CraftBench: t.TypeAlias = t.Literal[
-    "equipment_bench",
-    "explosives_bench",
-    "in_raid",
-    "med_station",
-    "refiner",
-    "utility_bench",
-    "weapon_bench",
-    "workbench",
-]
 
 
 def _english_text(value: object) -> object:
@@ -31,7 +21,8 @@ def _english_text(value: object) -> object:
 
 def _item_date(value: object) -> object:
     if isinstance(value, str) and "/" in value:
-        date_format = "%m/%d/%y" if len(value) == 8 else "%m/%d/%Y"
+        year = value.rsplit("/", 1)[1]
+        date_format = "%m/%d/%y" if len(year) == 2 else "%m/%d/%Y"
         return dt.datetime.strptime(value, date_format).date()  # ruff: ignore[call-datetime-strptime-without-zone]
     return value
 
@@ -41,7 +32,7 @@ ItemDate: t.TypeAlias = t.Annotated[dt.date, BeforeValidator(_item_date)]
 
 
 class VendorTrade(ArcTrackerModel, frozen=True):
-    trader: t.Literal["Apollo", "Celeste", "Tian Wen", "Lance", "Shani"]
+    trader: str
     quantity: int = 1
     cost: dict[str, int]
     required_level: int = 0
@@ -58,7 +49,7 @@ class ItemRequirement(ArcTrackerModel, frozen=True):
 
 
 class StationRequirement(ArcTrackerModel, frozen=True):
-    station: CraftBench
+    station: str
     level: int
 
 
@@ -89,7 +80,7 @@ class PhasedOut(ArcTrackerModel, frozen=True):
 
 class RepairMaterials(ArcTrackerModel, frozen=True):
     # This legacy field uses snake case in the source data.
-    durability_increase: int = Field(alias="durability_increase")
+    durability_increase: float = Field(alias="durability_increase")
     materials: dict[str, int] | None
 
 
@@ -150,11 +141,9 @@ class ArcItemPotentiallyRepairable(ArcItemRecyclable, frozen=True):
 
 class ArcItemCraftable(ArcItemCommon, frozen=True):
     # Upgraded weapons may specify a bench without a direct crafting recipe.
-    craft_bench: CraftBench | list[CraftBench] | None = None
+    craft_bench: str | list[str] | None = None
     station_level_required: int = 1
-    craft_skills: (
-        dict[CraftBench, list[t.Literal["surv_3r", "surv_5c"]]] | None
-    ) = None
+    craft_skills: dict[str, list[str]] | None = None
     recipe: dict[str, int] | None = None
     blueprint_locked: bool = False
     vendors: list[VendorTrade] = Field(default_factory=list)
@@ -228,7 +217,7 @@ class ArcWeapon(ArcItemCraftable, ArcItemPotentiallyRepairable, frozen=True):
     stability: float | None = None
     agility: float | None = None
     stealth: float | None = None
-    durability: int | None = None
+    durability: float | None = None
     increased_fire_rate: float | None = None
     reduced_durability_burn_rate: float | None = None
     reduced_reload_time: float | None = None
@@ -245,9 +234,9 @@ class ArcAugment(ArcItemCraftable, ArcItemPotentiallyRepairable, frozen=True):
 class ArcShield(ArcItemCraftable, ArcItemPotentiallyRepairable, frozen=True):
     type: t.Literal["Shield"]
     damage_mitigation: float
-    durability: int
+    durability: float
     movement_speed_modifier: float
-    shield_charge: int
+    shield_charge: float
 
 
 class ArcModification(ArcItemCraftable, ArcItemRecyclable, frozen=True):
