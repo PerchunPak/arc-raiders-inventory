@@ -8,6 +8,7 @@ import httpx2
 import inject
 from loguru import logger
 
+from arc_raiders_inventory.arc_tracker.api import ArcTrackerAPI
 from arc_raiders_inventory.config import Config
 from arc_raiders_inventory.injections import inject_configure
 from arc_raiders_inventory.logging import setup_logging
@@ -43,7 +44,9 @@ async def callback(
 
 @app.default()
 async def default_command() -> None:
-    pass
+    api = ArcTrackerAPI.init()
+    items = await api.get_items()
+    logger.info("Loaded {} items", len(items))
 
 
 async def _start() -> None:

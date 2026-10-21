@@ -11,7 +11,7 @@ Start by installing dependencies `uv sync`, activate your virtual environment
 
 ## TODO
 
-- [ ] Set up ARC API
+- [x] Set up ARC API
 - [ ] Set up Google Sheets API
 - [ ] Save a list of all items
 - [ ] Get the maximum amount of an item that we will ever need

@@ -11,6 +11,7 @@ _CONFIG_AS_DICT: t.TypeAlias = dict[str, str | dict[str, str]]
 
 CONFIG_FILE = DATA_DIR / "config.yml"
 DEFAULT_CONFIG = """\
+arc_tracker_token: ...
 logging:
   json: false
   per_module:
@@ -53,6 +54,7 @@ class Config:
     set both from yaml config and ENV variable, ENV variable takes precedence.
     """
 
+    arc_tracker_token: str
     logging: LoggingSection
 
     @classmethod
