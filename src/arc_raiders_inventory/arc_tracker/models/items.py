@@ -5,8 +5,8 @@ import typing as t
 
 from pydantic import BeforeValidator, Field, TypeAdapter, model_validator
 
-from arc_raiders_inventory.arc_tracker.base import ArcTrackerModel
-from arc_raiders_inventory.arc_tracker.mechanics import Mechanics  # ruff: ignore[typing-only-first-party-import]
+from arc_raiders_inventory.arc_tracker.models.base import ArcTrackerModel
+from arc_raiders_inventory.arc_tracker.models.mechanics import Mechanics  # ruff: ignore[typing-only-first-party-import]
 
 RarityType: t.TypeAlias = t.Literal[
     "Common", "Uncommon", "Rare", "Epic", "Legendary"
@@ -294,10 +294,3 @@ AnyArcItem: t.TypeAlias = t.Annotated[
     Field(discriminator="type"),
 ]
 ArcItemTypeAdapter = TypeAdapter[AnyArcItem](AnyArcItem)
-
-
-class ItemCatalog(ArcTrackerModel, frozen=True):
-    version: str
-    generated_at: dt.datetime
-    items: list[AnyArcItem]
-    item_count: int

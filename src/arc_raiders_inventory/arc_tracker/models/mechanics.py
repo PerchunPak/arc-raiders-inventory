@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import typing as t
 
-from arc_raiders_inventory.arc_tracker.base import ArcTrackerModel
+from arc_raiders_inventory.arc_tracker.models.base import ArcTrackerModel
 
 RecoilPoint: t.TypeAlias = tuple[
     float, float, float, float, t.Literal["linear", "cubic"]

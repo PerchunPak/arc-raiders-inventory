@@ -4,8 +4,16 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from arc_raiders_inventory.arc_tracker.base import ArcTrackerModel
-from arc_raiders_inventory.arc_tracker.mechanics import (
+from arc_raiders_inventory.arc_tracker.models.base import ArcTrackerModel
+from arc_raiders_inventory.arc_tracker.models.items import (
+    ArcItemTypeAdapter,
+    ArcMaterial,
+    ArcQuickUse,
+    ArcWeapon,
+    BaseArcItem,
+    Effect,
+)
+from arc_raiders_inventory.arc_tracker.models.mechanics import (
     MechanicsAugmentIntegrated,
     MechanicsCard,
     MechanicsDeployable,
@@ -21,15 +29,7 @@ from arc_raiders_inventory.arc_tracker.mechanics import (
     MechanicsWeaponFiringPenetration,
     MechanicsWeaponOnHit,
 )
-from arc_raiders_inventory.arc_tracker.models import (
-    ArcItemTypeAdapter,
-    ArcMaterial,
-    ArcQuickUse,
-    ArcWeapon,
-    BaseArcItem,
-    Effect,
-    ItemCatalog,
-)
+from arc_raiders_inventory.arc_tracker.models.root import ItemCatalog
 
 
 @pytest.fixture

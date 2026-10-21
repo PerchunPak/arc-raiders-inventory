@@ -5,11 +5,18 @@ import httpx2
 import inject
 from loguru import logger
 
-from arc_raiders_inventory.arc_tracker.models import AnyArcItem, ItemCatalog
+from arc_raiders_inventory.arc_tracker.models.items import AnyArcItem
+from arc_raiders_inventory.arc_tracker.models.root import ItemCatalog, Stash
+from arc_raiders_inventory.arc_tracker.models.stash import (
+    StashCategory,
+    StashDurableItem,
+    StashItem,
+    StashWeapon,
+)
 from arc_raiders_inventory.config import Config
 from arc_raiders_inventory.utils import INJECTED
 
-BASE_URL = "https://arctracker.io"
+BASE_URL = "https://arctracker.io/api"
 
 
 # https://arctracker.io/developers/docs
@@ -37,8 +44,9 @@ class ArcTrackerAPI:
         logger.info("Loading ARC items...")
 
         response = await self.client.get(
-            f"{BASE_URL}/api/items", headers=self.headers
+            f"{BASE_URL}/items", headers=self.headers
         )
+        _ = response.raise_for_status()
         data = response.json()
         catalog = ItemCatalog.model_validate(data)
 

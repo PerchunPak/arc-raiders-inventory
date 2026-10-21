@@ -1,0 +1,17 @@
+import datetime as dt
+
+from arc_raiders_inventory.arc_tracker.models.base import ArcTrackerModel
+from arc_raiders_inventory.arc_tracker.models.items import AnyArcItem
+from arc_raiders_inventory.arc_tracker.models.stash import (
+    StashCategory,
+    StashCurrencies,
+    StashItem,
+    StashSlots,
+)
+
+
+class ItemCatalog(ArcTrackerModel, frozen=True):
+    version: str
+    generated_at: dt.datetime
+    items: list[AnyArcItem]
+    item_count: int
