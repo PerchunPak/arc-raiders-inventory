@@ -15,8 +15,8 @@ BASE_URL = "https://arctracker.io"
 # https://arctracker.io/developers/docs
 @attrs.define
 class ArcTrackerAPI:
-    token: str
     client: httpx2.AsyncClient
+    headers: dict[str, str]
 
     @classmethod
     @inject.autoparams
@@ -26,14 +26,19 @@ class ArcTrackerAPI:
         client: httpx2.AsyncClient = INJECTED,
     ) -> t.Self:
         return cls(
-            token=config.arc_tracker_token,
             client=client,
+            headers={
+                "X-App-Key": config.arc_tracker.app_token,
+                "Authorization": f"Bearer {config.arc_tracker.user_token}",
+            },
         )
 
     async def get_items(self) -> dict[str, AnyArcItem]:
         logger.info("Loading ARC items...")
 
-        response = await self.client.get(f"{BASE_URL}/api/items")
+        response = await self.client.get(
+            f"{BASE_URL}/api/items", headers=self.headers
+        )
         data = response.json()
         catalog = ItemCatalog.model_validate(data)
 

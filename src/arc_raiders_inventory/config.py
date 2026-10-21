@@ -11,7 +11,11 @@ _CONFIG_AS_DICT: t.TypeAlias = dict[str, str | dict[str, str]]
 
 CONFIG_FILE = DATA_DIR / "config.yml"
 DEFAULT_CONFIG = """\
-arc_tracker_token: ...
+arc_tracker:
+  # https://arctracker.io/developers/apps
+  app_token: ...
+  # https://arctracker.io/settings
+  user_token: ...
 logging:
   json: false
   per_module:
@@ -19,6 +23,12 @@ logging:
     # everything else
     '': WARNING
 """
+
+
+@dataclasses.dataclass
+class ArcTrackerSection:
+    app_token: str
+    user_token: str
 
 
 class LoggingLevel(enum.IntEnum):
@@ -54,7 +64,7 @@ class Config:
     set both from yaml config and ENV variable, ENV variable takes precedence.
     """
 
-    arc_tracker_token: str
+    arc_tracker: ArcTrackerSection
     logging: LoggingSection
 
     @classmethod
@@ -63,6 +73,7 @@ class Config:
         result = deepmerge_dicts(cls._load_from_yml(), result)
         result = deepmerge_dicts(cls._load_from_env(), result)
 
+        result["arc_tracker"] = ArcTrackerSection(**result["arc_tracker"])  # pyright: ignore[reportArgumentType,reportCallIssue]
         result["logging"] = LoggingSection(**result["logging"])  # pyright: ignore[reportArgumentType,reportCallIssue]
 
         return cls(**result)  # pyright: ignore[reportArgumentType]
