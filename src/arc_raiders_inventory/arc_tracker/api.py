@@ -3,6 +3,7 @@ import typing as t
 import attrs
 import httpx2
 import inject
+from loguru import logger
 
 from arc_raiders_inventory.arc_tracker.models import AnyArcItem, ItemCatalog
 from arc_raiders_inventory.config import Config
@@ -30,8 +31,12 @@ class ArcTrackerAPI:
         )
 
     async def get_items(self) -> dict[str, AnyArcItem]:
+        logger.info("Loading ARC items...")
+
         response = await self.client.get(f"{BASE_URL}/api/items")
         data = response.json()
         catalog = ItemCatalog.model_validate(data)
 
-        return {item.id: item for item in catalog.items}
+        result = {item.id: item for item in catalog.items}
+        logger.info(f"Loaded {len(result)} ARC items")
+        return result
