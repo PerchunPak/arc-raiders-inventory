@@ -15,7 +15,7 @@ Start by installing dependencies `uv sync`, activate your virtual environment
   - [x] Fetch info about all items
   - [x] Fetch stash contents
   - [x] Fetch all quests
-  - [ ] Fetch all hideouts
+  - [x] Fetch all hideouts
   - [ ] Fetch all projects
   - [ ] Fetch loadout
   - [ ] Fetch user's quests

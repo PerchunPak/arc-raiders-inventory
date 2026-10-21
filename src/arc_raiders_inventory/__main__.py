@@ -48,6 +48,7 @@ async def default_command() -> None:
     items = await api.get_items()
     _stash = await api.get_stash(items)
     _quests = await api.get_quests()
+    _hideouts = await api.get_hideouts()
 
 
 async def _start() -> None:

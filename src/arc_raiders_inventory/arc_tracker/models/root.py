@@ -1,6 +1,7 @@
 import datetime as dt
 
 from arc_raiders_inventory.arc_tracker.models.base import ArcTrackerModel
+from arc_raiders_inventory.arc_tracker.models.hideout import HideoutModule
 from arc_raiders_inventory.arc_tracker.models.items import AnyArcItem
 from arc_raiders_inventory.arc_tracker.models.quests import Quest
 from arc_raiders_inventory.arc_tracker.models.stash import (
@@ -24,6 +25,14 @@ class QuestCatalog(ArcTrackerModel, frozen=True):
     last_updated: dt.datetime
     quests: dict[str, Quest]
     total_quests: int
+
+
+class HideoutCatalog(ArcTrackerModel, frozen=True):
+    version: str
+    generated_at: dt.datetime
+    last_updated: dt.datetime
+    hideout_modules: dict[str, HideoutModule]
+    total_modules: int
 
 
 class Stash(ArcTrackerModel, frozen=True):
