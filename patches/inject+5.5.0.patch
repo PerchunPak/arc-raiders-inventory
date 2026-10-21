@@ -1,0 +1,16 @@
+diff --git a/inject/__init__.py b/inject/__init__.py
+index 43d3c3b..014e9f0 100644
+--- a/inject/__init__.py
++++ b/inject/__init__.py
+@@ -431,7 +431,10 @@ class _ParametersInjection(t.Generic[T]):
+                 )
+                 for param, cls in params_to_provide.items():
+                     if param not in provided_params:
+-                        kwargs[param] = instance(cls)
++                        try:
++                            kwargs[param] = instance(cls)
++                        except InjectorException:
++                            pass
+                 async_func = t.cast("t.Callable[..., t.Awaitable[T]]", func)
+                 try:
+                     with contextlib.ExitStack() as sync_stack:

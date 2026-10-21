@@ -1,0 +1,63 @@
+name: Validation
+
+on: workflow_call
+
+env:
+  PYTHON_VERSION: "3.15"
+  PRE_COMMIT_HOME: "/home/runner/.cache/pre-commit"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.3.0
+        with:
+          version: "latest"
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-suffix: "validation-ci"
+          activate-environment: true
+
+      - name: Install dependencies
+        run: |
+          uv sync --no-default-groups \
+            --group dev \
+            --group validation \
+            --group types \
+            --group tests
+          p12y apply
+
+      - name: Get precommit version
+        id: precommit_version
+        run: |
+          PACKAGE_VERSION=$(uv pip show pre-commit | grep -i "version:" | awk '{print $2}')
+          echo "version=$PACKAGE_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Pre-commit Environment Caching
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.PRE_COMMIT_HOME }}
+          key:
+            "precommit-${{ runner.os }}-${{ env.PYTHON_VERSION }}-${{ steps.precommit_version.outputs.version }}-\
+            ${{ hashFiles('./.pre-commit-config.yaml') }}"
+          # Restore keys allows us to perform a cache restore even if the full cache key wasn't matched.
+          # That way we still end up saving new cache, but we can still make use of the cache from previous
+          # version.
+          restore-keys: "precommit-${{ runner.os }}-${{ env.PYTHON_VERSION }}-"
+
+      - name: Run pre-commit hooks
+        run: SKIP=ruff-linter,ruff-formatter,basedpyright,pytest pre-commit run --all-files
+
+      - name: Run ruff linter
+        run: ruff check --output-format=github --show-fixes --exit-non-zero-on-fix .
+
+      - name: Run ruff formatter
+        run: ruff format --diff .
+
+      - name: Run basedpyright type checker
+        run: basedpyright .
