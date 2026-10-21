@@ -3,6 +3,7 @@ import datetime as dt
 from arc_raiders_inventory.arc_tracker.models.base import ArcTrackerModel
 from arc_raiders_inventory.arc_tracker.models.hideout import HideoutModule
 from arc_raiders_inventory.arc_tracker.models.items import AnyArcItem
+from arc_raiders_inventory.arc_tracker.models.loadout import LoadoutEquipment
 from arc_raiders_inventory.arc_tracker.models.projects import Project
 from arc_raiders_inventory.arc_tracker.models.quests import Quest
 from arc_raiders_inventory.arc_tracker.models.stash import (
@@ -41,6 +42,14 @@ class ProjectCatalog(ArcTrackerModel, frozen=True):
     generated_at: dt.datetime
     projects: dict[str, Project]
     total_projects: int
+
+
+class Loadout(ArcTrackerModel, frozen=True):
+    loadout: LoadoutEquipment
+    synced_at: dt.datetime
+    changed_at: dt.datetime
+    value: int
+    source: str
 
 
 class Stash(ArcTrackerModel, frozen=True):

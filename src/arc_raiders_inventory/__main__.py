@@ -50,6 +50,7 @@ async def default_command() -> None:
     _quests = await api.get_quests()
     _hideouts = await api.get_hideouts()
     _projects = await api.get_projects()
+    _loadout = await api.get_loadout(items)
 
 
 async def _start() -> None:

@@ -7,11 +7,18 @@ from loguru import logger
 
 from arc_raiders_inventory.arc_tracker.models.hideout import HideoutModule
 from arc_raiders_inventory.arc_tracker.models.items import AnyArcItem
+from arc_raiders_inventory.arc_tracker.models.loadout import (
+    AnyLoadoutItem,
+    LoadoutDurableItem,
+    LoadoutItem,
+    LoadoutWeapon,
+)
 from arc_raiders_inventory.arc_tracker.models.projects import Project
 from arc_raiders_inventory.arc_tracker.models.quests import Quest
 from arc_raiders_inventory.arc_tracker.models.root import (
     HideoutCatalog,
     ItemCatalog,
+    Loadout,
     ProjectCatalog,
     QuestCatalog,
     Stash,
@@ -99,6 +106,53 @@ class ArcTrackerAPI:
 
         logger.info(f"Loaded {len(catalog.projects)} projects")
         return catalog.projects
+
+    async def get_loadout(self, all_items: dict[str, AnyArcItem]) -> Loadout:
+        logger.info("Fetching loadout...")
+
+        response = await self.client.get(
+            f"{BASE_URL}/v2/user/loadout", headers=self.headers
+        )
+        _ = response.raise_for_status()
+        data = response.json()["data"]
+        equipment = data["loadout"]
+
+        for slot in ("augment", "shield", "weapon1", "weapon2"):
+            if equipment[slot] is not None:
+                equipment[slot] = self._parse_loadout_item(
+                    all_items, equipment[slot]
+                )
+        for slot in (
+            "backpack",
+            "quickItems",
+            "safePocket",
+            "augmentedSlots",
+            "other",
+        ):
+            equipment[slot] = [
+                self._parse_loadout_item(all_items, item)
+                for item in equipment[slot]
+            ]
+
+        result = Loadout.model_validate(data)
+        logger.info("Loaded loadout")
+        return result
+
+    def _parse_loadout_item(
+        self, all_items: dict[str, AnyArcItem], item: dict[str, t.Any]
+    ) -> AnyLoadoutItem:
+        item = item.copy()
+        item["item"] = all_items[item.pop("itemId")]
+
+        if "attachments" in item:
+            item["attachments"] = [
+                all_items[attachment["itemId"]]
+                for attachment in item["attachments"]
+            ]
+            return LoadoutWeapon.model_validate(item)
+        if "durabilityPercent" in item:
+            return LoadoutDurableItem.model_validate(item)
+        return LoadoutItem.model_validate(item)
 
     async def get_stash(self, all_items: dict[str, AnyArcItem]) -> Stash:
         logger.info("Fetching stash...")
