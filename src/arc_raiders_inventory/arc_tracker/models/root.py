@@ -12,6 +12,10 @@ from arc_raiders_inventory.arc_tracker.models.stash import (
     StashItem,
     StashSlots,
 )
+from arc_raiders_inventory.arc_tracker.models.user_blueprints import (
+    UserBlueprint,
+    UserBlueprintSummary,
+)
 from arc_raiders_inventory.arc_tracker.models.user_hideout import (
     UserHideoutModule,
     UserHideoutSummary,
@@ -77,6 +81,11 @@ class UserHideout(ArcTrackerModel, frozen=True):
 class UserProjects(ArcTrackerModel, frozen=True):
     projects: list[UserProject]
     summary: UserProjectSummary
+
+
+class UserBlueprints(ArcTrackerModel, frozen=True):
+    blueprints: list[UserBlueprint]
+    summary: UserBlueprintSummary
 
 
 class Stash(ArcTrackerModel, frozen=True):

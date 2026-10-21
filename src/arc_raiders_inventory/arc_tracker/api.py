@@ -22,6 +22,7 @@ from arc_raiders_inventory.arc_tracker.models.root import (
     ProjectCatalog,
     QuestCatalog,
     Stash,
+    UserBlueprints,
     UserHideout,
     UserProjects,
     UserQuests,
@@ -191,6 +192,18 @@ class ArcTrackerAPI:
         result = UserProjects.model_validate(response.json()["data"])
 
         logger.info(f"Loaded {len(result.projects)} user projects")
+        return result
+
+    async def get_user_blueprints(self) -> UserBlueprints:
+        logger.info("Fetching user's blueprints...")
+
+        response = await self.client.get(
+            f"{BASE_URL}/v2/user/blueprints", headers=self.headers
+        )
+        _ = response.raise_for_status()
+        result = UserBlueprints.model_validate(response.json()["data"])
+
+        logger.info(f"Loaded {len(result.blueprints)} user blueprints")
         return result
 
     async def get_stash(self, all_items: dict[str, AnyArcItem]) -> Stash:

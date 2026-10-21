@@ -54,6 +54,7 @@ async def default_command() -> None:
     _user_quests = await api.get_user_quests()
     _user_hideout = await api.get_user_hideout()
     _user_projects = await api.get_user_projects()
+    _user_blueprints = await api.get_user_blueprints()
 
 
 async def _start() -> None:
