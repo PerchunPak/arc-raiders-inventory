@@ -15,3 +15,14 @@ class ItemCatalog(ArcTrackerModel, frozen=True):
     generated_at: dt.datetime
     items: list[AnyArcItem]
     item_count: int
+
+
+class Stash(ArcTrackerModel, frozen=True):
+    items: list[StashItem]
+    currencies: StashCurrencies
+    slots: StashSlots
+    synced_at: dt.datetime
+    value: int
+    categories: list[StashCategory]
+    overflow: list[StashItem]
+    source: str

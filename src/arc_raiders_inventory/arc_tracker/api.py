@@ -53,3 +53,82 @@ class ArcTrackerAPI:
         result = {item.id: item for item in catalog.items}
         logger.info(f"Loaded {len(result)} ARC items")
         return result
+
+    async def get_stash(self, all_items: dict[str, AnyArcItem]) -> Stash:
+        logger.info("Fetching stash...")
+
+        items: list[StashItem] = []
+        categories: dict[str, StashCategory] = {}
+        overflow: list[StashItem] = []
+
+        page = 0
+        total_pages = 10000
+        data: dict[str, t.Any] = {}
+        while page < total_pages:
+            page += 1
+            logger.debug(f"Fetching page {page}...")
+
+            response = await self.client.get(
+                f"{BASE_URL}/v2/user/stash",
+                headers=self.headers,
+                params={
+                    "page": page,
+                    "per_page": 500,
+                },
+            )
+            _ = response.raise_for_status()
+            data = response.json()["data"]
+
+            total_pages = data["pagination"]["totalPages"]
+
+            current_categories: dict[int, StashCategory] = {}
+            for category in data["categories"]:
+                id = t.cast("int", category.pop("category"))
+                parsed = StashCategory.model_validate(category)
+
+                current_categories[id] = parsed
+
+                if parsed.key in categories:
+                    assert categories[parsed.key] == parsed
+                categories[parsed.key] = parsed
+
+            items.extend(
+                self._parse_stash_item(all_items, current_categories, item)
+                for item in data["items"]
+            )
+            # I don't actually have anything in overflow, so let's hope it works
+            overflow.extend(
+                self._parse_stash_item(all_items, current_categories, item)
+                for item in data["overflow"]
+            )
+
+        logger.success(
+            f"Fetched {len(items) + len(overflow)} items and {len(categories)} "
+            "categories from stash"
+        )
+
+        data["items"] = items
+        data["overflow"] = overflow
+        data["categories"] = list(categories.values())
+        _ = data.pop("pagination")
+        return Stash.model_validate(data)
+
+    def _parse_stash_item(
+        self,
+        all_items: dict[str, AnyArcItem],
+        current_categories: dict[int, StashCategory],
+        item: dict[str, t.Any],
+    ) -> StashItem:
+        item = item.copy()
+        item["category"] = current_categories[item["category"]]
+        item["item"] = all_items[item.pop("itemId")]
+
+        if "attachments" in item:
+            item["attachments"] = [
+                all_items[attachment["itemId"]]
+                for attachment in item["attachments"]
+            ]
+            return StashWeapon.model_validate(item)
+        if "durabilityPercent" in item:
+            return StashDurableItem.model_validate(item)
+        return StashItem.model_validate(item)

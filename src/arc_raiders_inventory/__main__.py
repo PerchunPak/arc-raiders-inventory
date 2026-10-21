@@ -46,7 +46,7 @@ async def callback(
 async def default_command() -> None:
     api = ArcTrackerAPI.init()
     items = await api.get_items()
-    logger.info("Loaded {} items", len(items))
+    _stash = await api.get_stash(items)
 
 
 async def _start() -> None:
