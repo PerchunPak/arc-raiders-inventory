@@ -12,6 +12,16 @@ Start by installing dependencies `uv sync`, activate your virtual environment
 ## TODO
 
 - [x] Set up ARC API
+  - [x] Fetch info about all items
+  - [x] Fetch stash contents
+  - [ ] Fetch all quests
+  - [ ] Fetch all hideouts
+  - [ ] Fetch all projects
+  - [ ] Fetch loadout
+  - [ ] Fetch user's quests
+  - [ ] Fetch user's hideout
+  - [ ] Fetch user's projects
+  - [ ] Fetch user's blueprints
 - [ ] Set up Google Sheets API
 - [ ] Save a list of all items
 - [ ] Get the maximum amount of an item that we will ever need
