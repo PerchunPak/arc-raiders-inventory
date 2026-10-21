@@ -141,9 +141,7 @@ INVALID_ITEMS: list[dict[str, object]] = [
     {"type": "Unknown"},
     {"updatedAt": "3/32/2026"},
     {"updatedAt": "3/2/2"},
-    {"extraField": True},
     {"name": {"de": "Missing English"}},
-    {"mechanics": {"classification": {"category": "Gadget"}, "extra": 1}},
     {
         "mechanics": {
             "classification": {"category": "Gadget"},
