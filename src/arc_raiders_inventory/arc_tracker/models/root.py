@@ -12,6 +12,10 @@ from arc_raiders_inventory.arc_tracker.models.stash import (
     StashItem,
     StashSlots,
 )
+from arc_raiders_inventory.arc_tracker.models.user_quests import (
+    UserQuest,
+    UserQuestSummary,
+)
 
 
 class ItemCatalog(ArcTrackerModel, frozen=True):
@@ -50,6 +54,11 @@ class Loadout(ArcTrackerModel, frozen=True):
     changed_at: dt.datetime
     value: int
     source: str
+
+
+class UserQuests(ArcTrackerModel, frozen=True):
+    quests: list[UserQuest]
+    summary: UserQuestSummary
 
 
 class Stash(ArcTrackerModel, frozen=True):

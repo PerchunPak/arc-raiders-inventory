@@ -22,6 +22,7 @@ from arc_raiders_inventory.arc_tracker.models.root import (
     ProjectCatalog,
     QuestCatalog,
     Stash,
+    UserQuests,
 )
 from arc_raiders_inventory.arc_tracker.models.stash import (
     StashCategory,
@@ -153,6 +154,18 @@ class ArcTrackerAPI:
         if "durabilityPercent" in item:
             return LoadoutDurableItem.model_validate(item)
         return LoadoutItem.model_validate(item)
+
+    async def get_user_quests(self) -> UserQuests:
+        logger.info("Fetching user's quests...")
+
+        response = await self.client.get(
+            f"{BASE_URL}/v2/user/quests", headers=self.headers
+        )
+        _ = response.raise_for_status()
+        result = UserQuests.model_validate(response.json()["data"])
+
+        logger.info(f"Loaded {len(result.quests)} user quests")
+        return result
 
     async def get_stash(self, all_items: dict[str, AnyArcItem]) -> Stash:
         logger.info("Fetching stash...")
