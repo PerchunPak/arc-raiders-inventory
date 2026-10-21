@@ -2,6 +2,7 @@ import datetime as dt
 
 from arc_raiders_inventory.arc_tracker.models.base import ArcTrackerModel
 from arc_raiders_inventory.arc_tracker.models.items import AnyArcItem
+from arc_raiders_inventory.arc_tracker.models.quests import Quest
 from arc_raiders_inventory.arc_tracker.models.stash import (
     StashCategory,
     StashCurrencies,
@@ -15,6 +16,14 @@ class ItemCatalog(ArcTrackerModel, frozen=True):
     generated_at: dt.datetime
     items: list[AnyArcItem]
     item_count: int
+
+
+class QuestCatalog(ArcTrackerModel, frozen=True):
+    version: str
+    generated_at: dt.datetime
+    last_updated: dt.datetime
+    quests: dict[str, Quest]
+    total_quests: int
 
 
 class Stash(ArcTrackerModel, frozen=True):

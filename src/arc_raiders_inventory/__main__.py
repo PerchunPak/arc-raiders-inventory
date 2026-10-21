@@ -47,6 +47,7 @@ async def default_command() -> None:
     api = ArcTrackerAPI.init()
     items = await api.get_items()
     _stash = await api.get_stash(items)
+    _quests = await api.get_quests()
 
 
 async def _start() -> None:

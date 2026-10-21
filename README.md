@@ -14,7 +14,7 @@ Start by installing dependencies `uv sync`, activate your virtual environment
 - [x] Set up ARC API
   - [x] Fetch info about all items
   - [x] Fetch stash contents
-  - [ ] Fetch all quests
+  - [x] Fetch all quests
   - [ ] Fetch all hideouts
   - [ ] Fetch all projects
   - [ ] Fetch loadout

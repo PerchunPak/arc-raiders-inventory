@@ -6,7 +6,12 @@ import inject
 from loguru import logger
 
 from arc_raiders_inventory.arc_tracker.models.items import AnyArcItem
-from arc_raiders_inventory.arc_tracker.models.root import ItemCatalog, Stash
+from arc_raiders_inventory.arc_tracker.models.quests import Quest
+from arc_raiders_inventory.arc_tracker.models.root import (
+    ItemCatalog,
+    QuestCatalog,
+    Stash,
+)
 from arc_raiders_inventory.arc_tracker.models.stash import (
     StashCategory,
     StashDurableItem,
@@ -53,6 +58,19 @@ class ArcTrackerAPI:
         result = {item.id: item for item in catalog.items}
         logger.info(f"Loaded {len(result)} ARC items")
         return result
+
+    async def get_quests(self) -> dict[str, Quest]:
+        logger.info("Fetching all quests...")
+
+        response = await self.client.get(
+            f"{BASE_URL}/quests", headers=self.headers
+        )
+        _ = response.raise_for_status()
+        data = response.json()
+        catalog = QuestCatalog.model_validate(data)
+
+        logger.info(f"Loaded {len(catalog.quests)} quests")
+        return catalog.quests
 
     async def get_stash(self, all_items: dict[str, AnyArcItem]) -> Stash:
         logger.info("Fetching stash...")
