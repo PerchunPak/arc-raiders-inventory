@@ -1,6 +1,7 @@
 import os
 import pathlib
 import typing as t
+from collections.abc import Mapping
 
 BASE_DIR = pathlib.Path(__file__).parent.parent.parent
 DATA_DIR = pathlib.Path(os.environ.get("DATA_DIR", BASE_DIR / "data"))
@@ -10,8 +11,8 @@ INJECTED: t.Any = object
 
 
 def deepmerge_dicts(
-    source: dict[t.Any, t.Any], destination: dict[t.Any, t.Any]
-) -> dict[t.Any, t.Any]:
+    source: Mapping[str, t.Any], destination: dict[str, t.Any]
+) -> dict[str, t.Any]:
     """https://stackoverflow.com/a/20666342.
 
     >>> a = {"first": {"all_rows": {"pass": "dog", "number": "1"}}}
@@ -28,10 +29,15 @@ def deepmerge_dicts(
     True
     """
     for key, value in source.items():
-        if isinstance(value, dict):
-            # get node or create one
-            node = destination.setdefault(key, {})
-            _ = deepmerge_dicts(value, node)  # pyright: ignore[reportUnknownArgumentType]
+        if isinstance(value, Mapping):
+            mapping = t.cast("Mapping[str, object]", value)
+            existing = destination.get(key)
+            node = (
+                t.cast("dict[str, object]", existing)
+                if isinstance(existing, dict)
+                else {}
+            )
+            destination[key] = deepmerge_dicts(mapping, node)
         else:
             destination[key] = value
 
