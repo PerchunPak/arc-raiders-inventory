@@ -1,7 +1,10 @@
 # arc-raiders-inventory
 
-Track all ARC Raiders inventory items that you will ever need in a single
-Google Sheet.
+> [!CAUTION]
+> Use https://arctracker.io instead. Right now this project only implements
+> fetching data from arctracker, but there is no processing.
+
+Track all ARC Raiders inventory items that you will ever need.
 
 ## Development
 
